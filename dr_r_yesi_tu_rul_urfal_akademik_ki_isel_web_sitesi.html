@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuğrul Urfalı | Academic</title>
+    <meta name="description" content="Academic portfolio of Dr. Tuğrul Urfalı, Assistant Professor at Tokat Gaziosmanpaşa University. Remote Sensing, GIS, Deep Learning, InSAR, and Disaster Risk Management.">
+
+    <!-- Google Fonts: Montserrat & Roboto (Authentic Hugo Academic / Wowchemy Typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto+Mono:wght@400;500&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome & Academicons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                        mono: ['Roboto Mono', 'monospace'],
+                    },
+                    colors: {
+                        academic: {
+                            blue: '#2962ff',
+                            indigo: '#3f51b5',
+                            darkbg: '#1c1e26',
+                            darkalt: '#232631',
+                            lightalt: '#f7f7f7',
+                            text: '#313131',
+                            muted: '#666666'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hugo Academic Authentic Subtle Refinements */
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #313131;
+        }
+        .dark body {
+            color: #e2e8f0;
+        }
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .navbar-shadow {
+            box-shadow: 0 0.125rem 0.25rem 0 rgba(0, 0, 0, 0.11);
+        }
+        .dark .navbar-shadow {
+            box-shadow: 0 0.125rem 0.25rem 0 rgba(0, 0, 0, 0.45);
+        }
+        .btn-outline-academic {
+            border: 1px solid #2962ff;
+            color: #2962ff;
+            transition: all 0.2s ease;
+        }
+        .btn-outline-academic:hover {
+            background-color: #2962ff;
+            color: #ffffff;
+        }
+        .dark .btn-outline-academic {
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+        .dark .btn-outline-academic:hover {
+            background-color: #60a5fa;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#1c1e26] text-[#313131] dark:text-slate-200 transition-colors duration-200 antialiased">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#313131] dark:bg-slate-800 text-white px-4 py-3 rounded shadow-lg flex items-center gap-2.5 text-sm">
+            <i class="fa-solid fa-check text-[#2962ff] dark:text-blue-400"></i>
+            <span id="toast-msg">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- 1. TOP FIXED NAVIGATION BAR (Exact Hugo Academic Navbar) -->
+    <nav class="fixed top-0 left-0 right-0 z-40 h-[70px] bg-white dark:bg-[#1c1e26] navbar-shadow transition-colors duration-200">
+        <div class="max-w-[1140px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
+            <!-- Brand Name -->
+            <a href="#about" class="navbar-brand text-[20px] font-bold tracking-tight text-[#313131] dark:text-white hover:text-[#2962ff] dark:hover:text-blue-400 transition-colors">
+                Tuğrul Urfalı
+            </a>
+
+            <!-- Desktop Navigation Links + Utility Icons -->
+            <div class="flex items-center gap-6">
+                <ul class="hidden md:flex items-center gap-6 text-[15px] font-normal text-[#34495e] dark:text-slate-300">
+                    <li><a href="#about" class="nav-link hover:text-[#2962ff] dark:hover:text-blue-400 transition-colors" data-i18n="nav_home">Home</a></li>
+                    <li><a href="#featured" class="nav-link hover:text-[#2962ff] dark:hover:text-blue-400 transition-colors" data-i18n="nav_publications">Publications</a></li>
+                    <li><a href="#awards" class="nav-link hover:text-[#2962ff] dark:hover:text-blue-400 transition-colors" data-i18n="nav_awards">Awards &amp; Projects</a></li>
+                    <li><a href="#contact" class="nav-link hover:text-[#2962ff] dark:hover:text-blue-400 transition-colors" data-i18n="nav_contact">Contact</a></li>
+                    <li><button onclick="openCvModal()" class="hover:text-[#2962ff] dark:hover:text-blue-400 transition-colors cursor-pointer" data-i18n="nav_cv">Resume</button></li>
+                </ul>
+
+                <!-- Right Icons: Search, Theme Toggle, Language Switcher, Mobile Hamburger -->
+                <div class="flex items-center gap-3 text-[#34495e] dark:text-slate-300">
+                    <button onclick="openSearchModal()" aria-label="Search" title="Search (Ctrl+K)" class="p-2 rounded hover:text-[#2962ff] dark:hover:text-blue-400 transition-colors">
+                        <i class="fa-solid fa-magnifying-glass text-[16px]"></i>
+                    </button>
+
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" title="Toggle Theme" class="p-2 rounded hover:text-[#2962ff] dark:hover:text-blue-400 transition-colors">
+                        <i id="icon-moon" class="fa-solid fa-moon text-[16px]"></i>
+                        <i id="icon-sun" class="fa-solid fa-sun text-[16px] hidden text-amber-400"></i>
+                    </button>
+
+                    <button id="lang-toggle" aria-label="Switch Language" class="px-2 py-1 text-xs font-mono font-semibold rounded border border-slate-300 dark:border-slate-600 hover:border-[#2962ff] hover:text-[#2962ff] dark:hover:border-blue-400 dark:hover:text-blue-400 transition-colors">
+                        TR
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Toggle Navigation" class="md:hidden p-2 rounded hover:text-[#2962ff]">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#1c1e26] border-t border-slate-200 dark:border-slate-800 px-6 py-4 shadow-md">
+            <ul class="space-y-3 text-[15px] text-[#34495e] dark:text-slate-300">
+                <li><a href="#about" class="block hover:text-[#2962ff]" data-i18n="nav_home">Home</a></li>
+                <li><a href="#featured" class="block hover:text-[#2962ff]" data-i18n="nav_publications">Publications</a></li>
+                <li><a href="#awards" class="block hover:text-[#2962ff]" data-i18n="nav_awards">Awards &amp; Projects</a></li>
+                <li><a href="#contact" class="block hover:text-[#2962ff]" data-i18n="nav_contact">Contact</a></li>
+                <li><button onclick="openCvModal()" class="block hover:text-[#2962ff] text-left w-full" data-i18n="nav_cv">Resume</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed navbar -->
+    <div class="h-[70px]"></div>
+
+    <!-- 2. HERO / ABOUT WIDGET (#about - Classic Hugo Academic 2-Column Split on White) -->
+    <section id="about" class="py-16 sm:py-20 bg-white dark:bg-[#1c1e26] scroll-mt-[70px]">
+        <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Left Column (~33% / 4 cols): Centered Profile Portrait, Name, Role, Org, Icons -->
+                <div class="lg:col-span-4 flex flex-col items-center text-center pt-2">
+                    <!-- 270x270 Circular Avatar with IMG_0183.jpg & Clean Fallback -->
+                    <div class="w-[240px] h-[240px] sm:w-[270px] sm:h-[270px] rounded-full overflow-hidden shadow-md border-4 border-white dark:border-slate-700 bg-gradient-to-br from-[#2962ff] via-[#3f51b5] to-[#1a237e] flex flex-col items-center justify-center relative select-none mb-6">
+                        <img
+                            src="IMG_0183.jpg"
+                            alt="Dr. Tuğrul Urfalı"
+                            class="w-full h-full object-cover object-[center_15%]"
+                            onerror="this.style.display='none'; document.getElementById('avatar-fallback').classList.remove('hidden'); document.getElementById('avatar-fallback').classList.add('flex');"
+                        />
+                        <div id="avatar-fallback" class="hidden flex-col items-center justify-center w-full h-full">
+                            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:10px_10px]"></div>
+                            <span class="font-heading text-5xl font-bold text-white tracking-wider">TU</span>
+                            <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-blue-100 mt-1">Geomatics</span>
+                        </div>
+                    </div>
+
+                    <!-- Name & Role -->
+                    <h1 class="text-[28px] font-normal text-[#313131] dark:text-white leading-tight mb-1.5">
+                        Tuğrul Urfalı
+                    </h1>
+                    <h2 class="text-[16px] font-light text-[#666666] dark:text-slate-400 mb-1" data-i18n="profile_title">
+                        Assistant Professor (Dr. Öğr. Üyesi)
+                    </h2>
+                    <h3 class="text-[16px] font-normal mb-1">
+                        <a href="https://www.gop.edu.tr" target="_blank" rel="noopener noreferrer" class="text-[#2962ff] dark:text-blue-400 hover:underline" data-i18n="profile_org">
+                            Tokat Gaziosmanpaşa University
+                        </a>
+                    </h3>
+                    <p class="text-[13.5px] text-[#666666] dark:text-slate-400 mb-5" data-i18n="profile_dept">
+                        Department of Architecture and Urban Planning (Head of Department)
+                    </p>
+
+                    <!-- Row of Crisp Academic Social Icons -->
+                    <ul class="flex flex-wrap items-center justify-center gap-3.5 text-[#2962ff] dark:text-blue-400 text-[24px]">
+                        <li>
+                            <a href="mailto:tugrul.urfali@gop.edu.tr" title="Email" class="hover:scale-110 inline-block transition-transform">
+                                <i class="fa-solid fa-envelope"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://scholar.google.com/scholar?q=Tu%C4%9Frul+Urfal%C4%B1" target="_blank" rel="noopener noreferrer" title="Google Scholar" class="hover:scale-110 inline-block transition-transform">
+                                <i class="ai ai-google-scholar"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://orcid.org" target="_blank" rel="noopener noreferrer" title="ORCID" class="hover:scale-110 inline-block transition-transform">
+                                <i class="ai ai-orcid"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.webofscience.com" target="_blank" rel="noopener noreferrer" title="Web of Science / ResearcherID" class="hover:scale-110 inline-block transition-transform">
+                                <i class="ai ai-clarivate"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.scopus.com" target="_blank" rel="noopener noreferrer" title="Scopus" class="hover:scale-110 inline-block transition-transform">
+                                <i class="ai ai-scopus"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.researchgate.net/search/researcher?q=Tugrul+Urfali" target="_blank" rel="noopener noreferrer" title="ResearchGate" class="hover:scale-110 inline-block transition-transform">
+                                <i class="ai ai-researchgate"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/tugrulurfali" target="_blank" rel="noopener noreferrer" title="GitHub" class="hover:scale-110 inline-block transition-transform">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://unis.gop.edu.tr/akademisyen/tugrul.urfali" target="_blank" rel="noopener noreferrer" title="TOGÜ UNİS Academic Profile" class="hover:scale-110 inline-block transition-transform">
+                                <i class="fa-solid fa-building-columns text-[21px]"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right Column (~67% / 8 cols): Biography + Interests & Education Grid -->
+                <div class="lg:col-span-8">
+                    <h1 class="text-[32px] font-normal text-[#313131] dark:text-white mb-5" data-i18n="bio_heading">
+                        Biography
+                    </h1>
+
+                    <div class="space-y-4 text-[16px] leading-[1.75] text-[#313131] dark:text-slate-300 font-normal" data-i18n="bio_paragraphs">
+                        <p>
+                            Tuğrul Urfalı is an Assistant Professor (Dr. Öğr. Üyesi) and Head of the Department of Architecture and Urban Planning (Geomatics / Map and Cadastre Program) at <a href="https://www.gop.edu.tr" target="_blank" rel="noopener noreferrer" class="text-[#2962ff] dark:text-blue-400 hover:underline">Tokat Gaziosmanpaşa University</a>, Tokat Vocational School. He received his B.Sc. degree in Geomatic Engineering from Yıldız Technical University (graduating 2nd in class) and his Ph.D. degree in Geomatic Engineering from Erciyes University in 2025 with a dissertation titled <em>"Model Design for Urban Fire Risk Management for Smart Cities."</em>
+                        </p>
+                        <p>
+                            His research interests span Remote Sensing, Geographic Information Systems (GIS), Deep Learning-based Image Super-Resolution, Hyperspectral Image Classification, Multi-Temporal Sentinel-1 InSAR deformation monitoring, Spatio-Temporal Wildfire Dynamics, and Multi-Criteria Decision Analysis (MCDA) for sustainable renewable energy and disaster risk management.
+                        </p>
+                    </div>
+
+                    <!-- 2-Column Sub-grid: Interests & Education -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mt-9">
+                        <!-- Interests (5 cols) -->
+                        <div class="md:col-span-5">
+                            <h3 class="text-[20px] font-bold text-[#313131] dark:text-white mb-3.5" data-i18n="interests_heading">
+                                Interests
+                            </h3>
+                            <ul id="interests-list" class="list-disc pl-5 space-y-1.5 text-[15px] text-[#313131] dark:text-slate-300">
+                                <!-- Rendered via JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Education (7 cols) -->
+                        <div class="md:col-span-7">
+                            <h3 class="text-[20px] font-bold text-[#313131] dark:text-white mb-3.5" data-i18n="education_heading">
+                                Education
+                            </h3>
+                            <ul id="education-list" class="space-y-4">
+                                <!-- Rendered via JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SELECTED PUBLICATIONS WIDGET (#featured - Light Gray #f7f7f7 Band) -->
+    <section id="featured" class="py-16 sm:py-20 bg-[#f7f7f7] dark:bg-[#232631] scroll-mt-[70px] border-t border-slate-200/60 dark:border-slate-800/60">
+        <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                <!-- Left Column Heading + Year Filter Pills -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h2 class="text-[32px] font-normal text-[#313131] dark:text-white leading-tight" data-i18n="featured_heading">
+                        Selected Publications
+                    </h2>
+                    <p class="text-sm text-[#666666] dark:text-slate-400" data-i18n="featured_sub">
+                        Peer-reviewed journal articles in remote sensing, GeoAI/deep learning, InSAR monitoring, and spatial planning.
+                    </p>
+
+                    <!-- Filter Pills (All, 2026, 2025, 2021 & Earlier) -->
+                    <div class="flex flex-wrap gap-2 pt-2" id="pub-filter-group">
+                        <button data-year="all" class="pub-filter active px-3 py-1.5 text-xs font-medium rounded bg-[#2962ff] text-white transition-colors cursor-pointer" data-i18n="filter_all">
+                            All
+                        </button>
+                        <button data-year="2026" class="pub-filter px-3 py-1.5 text-xs font-medium rounded bg-white dark:bg-slate-800 text-[#313131] dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#2962ff] transition-colors cursor-pointer">
+                            2026
+                        </button>
+                        <button data-year="2025" class="pub-filter px-3 py-1.5 text-xs font-medium rounded bg-white dark:bg-slate-800 text-[#313131] dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#2962ff] transition-colors cursor-pointer">
+                            2025
+                        </button>
+                        <button data-year="2021-earlier" class="pub-filter px-3 py-1.5 text-xs font-medium rounded bg-white dark:bg-slate-800 text-[#313131] dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#2962ff] transition-colors cursor-pointer" data-i18n="filter_earlier">
+                            2021 &amp; Earlier
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column Publication Cards -->
+                <div id="featured-list" class="lg:col-span-8 space-y-5">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. AWARDS & ACADEMIC ACTIVITIES WIDGET (#awards - White Background Band) -->
+    <section id="awards" class="py-16 sm:py-20 bg-white dark:bg-[#1c1e26] scroll-mt-[70px]">
+        <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                <!-- Left Column Heading -->
+                <div class="lg:col-span-4">
+                    <h2 class="text-[32px] font-normal text-[#313131] dark:text-white leading-tight" data-i18n="awards_heading">
+                        Awards &amp; Academic Activities
+                    </h2>
+                    <p class="text-sm text-[#666666] dark:text-slate-400 mt-2" data-i18n="awards_sub">
+                        Academic honors, institutional awards, conference organization, and university–industry collaborations.
+                    </p>
+                </div>
+
+                <!-- Right Column Accomplishment List with Trophy/Award Icons -->
+                <div id="awards-list" class="lg:col-span-8 space-y-4">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT WIDGET (#contact - Light Gray #f7f7f7 Background Band) -->
+    <section id="contact" class="py-16 sm:py-20 bg-[#f7f7f7] dark:bg-[#232631] scroll-mt-[70px] border-t border-slate-200/60 dark:border-slate-800/60">
+        <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+            <div class="mb-10">
+                <h2 class="text-[32px] font-normal text-[#313131] dark:text-white leading-tight" data-i18n="contact_heading">
+                    Contact
+                </h2>
+            </div>
+
+            <!-- Two-column layout: Message form on left, Institutional contact details on right -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                <!-- Left Column: Functional Message Form -->
+                <div class="lg:col-span-6">
+                    <form id="contact-form" class="space-y-4">
+                        <div>
+                            <label for="contact-name" class="sr-only">Name</label>
+                            <input type="text" id="contact-name" required placeholder="Name" data-i18n-placeholder="ph_name" class="w-full px-4 py-2.5 text-[15px] rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#1c1e26] text-[#313131] dark:text-slate-200 focus:outline-none focus:border-[#2962ff] transition-colors">
+                        </div>
+                        <div>
+                            <label for="contact-email" class="sr-only">Email</label>
+                            <input type="email" id="contact-email" required placeholder="Email" data-i18n-placeholder="ph_email" class="w-full px-4 py-2.5 text-[15px] rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#1c1e26] text-[#313131] dark:text-slate-200 focus:outline-none focus:border-[#2962ff] transition-colors">
+                        </div>
+                        <div>
+                            <label for="contact-message" class="sr-only">Message</label>
+                            <textarea id="contact-message" rows="5" required placeholder="Message" data-i18n-placeholder="ph_msg" class="w-full px-4 py-2.5 text-[15px] rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#1c1e26] text-[#313131] dark:text-slate-200 focus:outline-none focus:border-[#2962ff] transition-colors"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="px-6 py-2.5 rounded bg-[#2962ff] hover:bg-[#1e4bd8] text-white text-[15px] font-medium transition-colors shadow-sm cursor-pointer" data-i18n="btn_send">
+                                Send
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Column: Institutional Contact Details -->
+                <div class="lg:col-span-6">
+                    <ul class="space-y-4 text-[15px] text-[#313131] dark:text-slate-300">
+                        <li class="flex items-center gap-3.5">
+                            <i class="fa-solid fa-envelope text-[#2962ff] dark:text-blue-400 text-lg w-6 text-center shrink-0"></i>
+                            <a href="mailto:tugrul.urfali@gop.edu.tr" class="hover:text-[#2962ff] dark:hover:text-blue-400">tugrul.urfali@gop.edu.tr</a>
+                        </li>
+                        <li class="flex items-center gap-3.5">
+                            <i class="fa-solid fa-phone text-[#2962ff] dark:text-blue-400 text-lg w-6 text-center shrink-0"></i>
+                            <a href="tel:+903562521616" class="hover:text-[#2962ff] dark:hover:text-blue-400">+90 (356) 252 16 16</a>
+                        </li>
+                        <li class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-location-dot text-[#2962ff] dark:text-blue-400 text-lg w-6 text-center mt-1 shrink-0"></i>
+                            <span data-i18n="contact_address">
+                                Tokat Gaziosmanpaşa Üniversitesi, Tokat Meslek Yüksekokulu, Taşlıçiftlik Yerleşkesi, 60250 Merkez / Tokat, Türkiye
+                            </span>
+                        </li>
+                        <li class="flex items-center gap-3.5">
+                            <i class="fa-solid fa-globe text-[#2962ff] dark:text-blue-400 text-lg w-6 text-center shrink-0"></i>
+                            <a href="https://unis.gop.edu.tr/akademisyen/tugrul.urfali" target="_blank" rel="noopener noreferrer" class="text-[#2962ff] dark:text-blue-400 hover:underline">
+                                unis.gop.edu.tr/akademisyen/tugrul.urfali
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER (Minimalist Hugo Academic Footer with Back-to-Top) -->
+    <footer class="py-10 bg-white dark:bg-[#1c1e26] border-t border-slate-200 dark:border-slate-800 text-center text-[13px] text-[#666666] dark:text-slate-400">
+        <div class="max-w-[1140px] mx-auto px-4 sm:px-6 relative flex flex-col items-center justify-center">
+            <p>
+                &copy; 2026 Tuğrul Urfalı &middot; <span data-i18n="footer_powered">Powered by Academic Theme</span>
+            </p>
+            <a href="#about" aria-label="Back to top" title="Back to top" class="mt-3 sm:mt-0 sm:absolute sm:right-6 text-[#666666] dark:text-slate-400 hover:text-[#2962ff] dark:hover:text-blue-400 transition-colors">
+                <i class="fa-solid fa-chevron-up text-base"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS: 1. CITE MODAL | 2. SEARCH MODAL (Ctrl+K) | 3. CV MODAL        -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. HUGO ACADEMIC CITE MODAL -->
+    <div id="cite-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[1px] p-4">
+        <div class="bg-white dark:bg-[#232631] rounded-md shadow-xl max-w-2xl w-full border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+                <h5 class="text-lg font-medium text-[#313131] dark:text-white" data-i18n="modal_cite_title">Cite</h5>
+                <button onclick="closeCiteModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+            <div class="p-5">
+                <pre id="cite-bibtex-code" class="p-4 rounded bg-[#f7f7f7] dark:bg-[#1c1e26] text-[#313131] dark:text-slate-200 font-mono text-xs sm:text-[13px] overflow-x-auto leading-relaxed border border-slate-200 dark:border-slate-700"></pre>
+            </div>
+            <div class="flex items-center justify-between px-5 py-3.5 bg-[#f7f7f7] dark:bg-[#1c1e26] border-t border-slate-200 dark:border-slate-700">
+                <div class="flex items-center gap-2">
+                    <button onclick="copyCiteBibtex()" class="btn-outline-academic px-3.5 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i>
+                        <span data-i18n="btn_copy">Copy</span>
+                    </button>
+                    <button onclick="downloadCiteBibtex()" class="btn-outline-academic px-3.5 py-1.5 rounded text-xs font-medium inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i>
+                        <span data-i18n="btn_download">Download</span>
+                    </button>
+                </div>
+                <span class="text-xs font-mono text-slate-400">BibTeX (.bib)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. LIVE SEARCH MODAL (Ctrl+K) -->
+    <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/50 backdrop-blur-[1px] pt-20 p-4">
+        <div class="bg-white dark:bg-[#232631] rounded-md shadow-2xl max-w-2xl w-full border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="flex items-center px-4 py-3 border-b border-slate-200 dark:border-slate-700 gap-3">
+                <i class="fa-solid fa-magnifying-glass text-[#2962ff] dark:text-blue-400"></i>
+                <input type="text" id="global-search-input" placeholder="Search publications, interests, awards..." class="w-full bg-transparent text-[#313131] dark:text-white text-base focus:outline-none">
+                <button onclick="closeSearchModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none">&times;</button>
+            </div>
+            <div id="search-results-box" class="max-h-96 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+                <!-- Live search results rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. CV / RESUME PREVIEW MODAL -->
+    <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[1px] p-4">
+        <div class="bg-white dark:bg-[#232631] rounded-md shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-700">
+                <h5 class="text-lg font-bold text-[#313131] dark:text-white">Curriculum Vitae — Dr. Tuğrul Urfalı</h5>
+                <button onclick="closeCvModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-6 text-sm text-[#313131] dark:text-slate-300 leading-relaxed">
+                <div class="border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-xl font-bold text-[#313131] dark:text-white">Dr. Öğr. Üyesi Tuğrul Urfalı</h3>
+                        <p class="text-[#666666] dark:text-slate-400">Head of Department, Dept. of Architecture and Urban Planning &bull; Tokat Gaziosmanpaşa University</p>
+                    </div>
+                    <a href="https://unis.gop.edu.tr/akademisyen/tugrul.urfali" target="_blank" rel="noopener noreferrer" class="btn-outline-academic px-3 py-1.5 rounded text-xs font-medium self-start">
+                        Official UNIS CV <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                    </a>
+                </div>
+
+                <div>
+                    <h4 class="font-bold uppercase text-xs tracking-wider text-[#2962ff] dark:text-blue-400 mb-2">Academic Appointments</h4>
+                    <ul class="space-y-1.5">
+                        <li><strong>Assistant Professor &amp; Head of Department</strong> — Tokat Gaziosmanpaşa University, Tokat Vocational School, Dept. of Architecture and Urban Planning (Geomatics / Map &amp; Cadastre Program)</li>
+                        <li><strong>3+1 Vocational Training Coordinator</strong> — Dept. of Architecture and Urban Planning</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold uppercase text-xs tracking-wider text-[#2962ff] dark:text-blue-400 mb-2">Education</h4>
+                    <ul class="space-y-1.5">
+                        <li><strong>Ph.D. in Geomatic Engineering (2025)</strong> — Erciyes University (Thesis: <em>Model Design for Urban Fire Risk Management for Smart Cities</em>)</li>
+                        <li><strong>M.Sc. in Geomatic Engineering</strong> — Erciyes University</li>
+                        <li><strong>B.Sc. in Geomatic Engineering</strong> — Yıldız Technical University (2nd in Class)</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold uppercase text-xs tracking-wider text-[#2962ff] dark:text-blue-400 mb-2">Teaching</h4>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Fundamentals of Cartography and Geographic Information Systems (Temel Harita Bilgisi ve CBS)</li>
+                        <li>GIS for Disaster and Emergency Management (Afet ve Acil Yardım CBS)</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold uppercase text-xs tracking-wider text-[#2962ff] dark:text-blue-400 mb-2">Honors &amp; Awards (2026)</h4>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>YÖK Sürdürülebilir Gelecek Katkı Ödülü</strong> — Council of Higher Education (YÖK), 2026</li>
+                        <li><strong>Tarımfest Proje Yarışması Ödülü</strong> — Tokat Gaziosmanpaşa University, 2026</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-[#f7f7f7] dark:bg-[#1c1e26] border-t border-slate-200 dark:border-slate-700 flex justify-end gap-2">
+                <button onclick="window.print()" class="btn-outline-academic px-4 py-1.5 rounded text-xs font-medium">
+                    <i class="fa-solid fa-print mr-1"></i> Print / Save PDF
+                </button>
+                <button onclick="closeCvModal()" class="px-4 py-1.5 rounded bg-slate-200 dark:bg-slate-700 text-xs font-medium">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: DATA & INTERACTIVE CONTROLLERS -->
+    <script>
+        // --- 1. ACADEMIC DATA REPOSITORY (Verified from UNIS & Academic Record) ---
+        const interestsData = {
+            en: [
+                "Remote Sensing & GIS",
+                "GeoAI & Deep Learning",
+                "Hyperspectral Classification",
+                "InSAR & Dam Safety Monitoring",
+                "Wildfire & Flood Risk Modeling"
+            ],
+            tr: [
+                "Uzaktan Algılama ve CBS",
+                "GeoAI ve Derin Öğrenme",
+                "Hiperspektral Görüntü Sınıflandırma",
+                "InSAR ve Baraj Güvenliği İzleme",
+                "Orman Yangını ve Taşkın Risk Modellemesi"
+            ]
+        };
+
+        const educationData = [
+            {
+                degree_en: "Ph.D. in Geomatic Engineering, 2025",
+                degree_tr: "Doktora (Ph.D.), Harita Mühendisliği, 2025",
+                inst_en: "Erciyes University",
+                inst_tr: "Erciyes Üniversitesi"
+            },
+            {
+                degree_en: "M.Sc. in Geomatic Engineering",
+                degree_tr: "Yüksek Lisans (M.Sc.), Harita Mühendisliği",
+                inst_en: "Erciyes University",
+                inst_tr: "Erciyes Üniversitesi"
+            },
+            {
+                degree_en: "B.Sc. in Geomatic Engineering (2nd in Class)",
+                degree_tr: "Lisans (B.Sc.), Harita Mühendisliği (Bölüm İkincisi)",
+                inst_en: "Yıldız Technical University",
+                inst_tr: "Yıldız Teknik Üniversitesi"
+            }
+        ];
+
+        const selectedPublications = [
+            {
+                id: "pub-1",
+                yearGroup: "2026",
+                title: "Integrating Multi-Temporal Sentinel-1 InSAR, GIS-Based Susceptibility Modeling, and Geotechnical Monitoring for Sustainable Dam Safety: Capabilities and Limits at the Yaprak Dam Reservoir, Türkiye",
+                abstract_en: "A multidisciplinary framework integrating multi-temporal Sentinel-1 InSAR deformation time-series, GIS-based susceptibility modeling, and geotechnical instrumentation for sustainable dam safety assessment.",
+                abstract_tr: "Sürdürülebilir baraj güvenliği değerlendirmesi için çok zamanlı Sentinel-1 InSAR deformasyon zaman serilerini, CBS tabanlı duyarlılık modellemesini ve jeoteknik ölçümleri birleştiren çok disiplinli çerçeve.",
+                authorsHtml: "<strong>Tuğrul Urfalı</strong>, Furkan Karlıtepe",
+                venue: "Sustainability",
+                year: "2026",
+                badge: "SCI-E",
+                doi: "",
+                pdfUrl: "https://unis.gop.edu.tr/akademisyen/tugrul.urfali",
+                citeKey: "urfali2026yaprak",
+                bibtex: `@article{urfali2026yaprak,\n  title={Integrating Multi-Temporal Sentinel-1 InSAR, GIS-Based Susceptibility Modeling, and Geotechnical Monitoring for Sustainable Dam Safety: Capabilities and Limits at the Yaprak Dam Reservoir, T{\\"u}rkiye},\n  author={Urfal{\\i}, Tu{\\u{g}}rul and Karl{\\i}tepe, Furkan},\n  journal={Sustainability},\n  year={2026}\n}`
+            },
+            {
+                id: "pub-2",
+                yearGroup: "2026",
+                title: "Sensor Descriptor Tokens: Plug-In Cross-Attention Conditioning for Hyperspectral Classification",
+                abstract_en: "Proposes lightweight plug-in sensor descriptor tokens with cross-attention conditioning to enhance spectral-spatial feature learning and cross-sensor generalization in hyperspectral classification.",
+                abstract_tr: "Hiperspektral sınıflandırmada spektral-mekansal öznitelik öğrenimini ve sensörler arası genellemeyi güçlendirmek amacıyla çapraz dikkat koşullandırmalı sensör tanımlayıcı belirteçler önermektedir.",
+                authorsHtml: "<strong>Tuğrul Urfalı</strong>",
+                venue: "IEEE Geoscience and Remote Sensing Letters",
+                year: "2026",
+                badge: "SCI-E",
+                doi: "10.1109/LGRS.2026.3704029",
+                pdfUrl: "https://doi.org/10.1109/LGRS.2026.3704029",
+                citeKey: "urfali2026sensor",
+                bibtex: `@article{urfali2026sensor,\n  title={Sensor Descriptor Tokens: Plug-In Cross-Attention Conditioning for Hyperspectral Classification},\n  author={Urfal{\\i}, Tu{\\u{g}}rul},\n  journal={IEEE Geoscience and Remote Sensing Letters},\n  year={2026},\n  doi={10.1109/LGRS.2026.3704029}\n}`
+            },
+            {
+                id: "pub-3",
+                yearGroup: "2025",
+                title: "Quantifying Wildfire Dynamics Through Spatio-Temporal Clustering and Remote Sensing Metrics: The 2023 Quebec Case Study",
+                abstract_en: "Quantifies large-scale wildfire spread dynamics, burn severity patterns, and spatio-temporal clustering metrics across the extreme 2023 Quebec wildfire season.",
+                abstract_tr: "2023 Quebec orman yangını sezonundaki büyük ölçekli yangın yayılım dinamiklerini, yanma şiddeti örüntülerini ve mekansal-zamansal kümeleme metriklerini nicelleştirmektedir.",
+                authorsHtml: "<strong>Tuğrul Urfalı</strong>, Abdurrahman Eymen",
+                venue: "Fire",
+                year: "2025",
+                badge: "SCI-E",
+                doi: "",
+                pdfUrl: "https://unis.gop.edu.tr/akademisyen/tugrul.urfali",
+                citeKey: "urfali2025quebec",
+                bibtex: `@article{urfali2025quebec,\n  title={Quantifying Wildfire Dynamics Through Spatio-Temporal Clustering and Remote Sensing Metrics: The 2023 Quebec Case Study},\n  author={Urfal{\\i}, Tu{\\u{g}}rul and Eymen, Abdurrahman},\n  journal={Fire},\n  volume={8},\n  number={8},\n  year={2025}\n}`
+            },
+            {
+                id: "pub-4",
+                yearGroup: "2025",
+                title: "Estimating Fire Response Times and Planning Optimal Routes Using GIS and Machine Learning Techniques",
+                abstract_en: "Integrates GIS network analysis and machine learning regression models to estimate emergency fire response times and optimize urban fire station routing.",
+                abstract_tr: "Acil durum itfaiye müdahale sürelerini tahmin etmek ve kentsel itfaiye istasyonu rotalarını optimize etmek amacıyla CBS ağ analizi ve makine öğrenmesi tekniklerini birleştirmektedir.",
+                authorsHtml: "<strong>Tuğrul Urfalı</strong>, Abdurrahman Eymen",
+                venue: "Geomatics",
+                year: "2025",
+                badge: "ESCI",
+                doi: "",
+                pdfUrl: "https://unis.gop.edu.tr/akademisyen/tugrul.urfali",
+                citeKey: "urfali2025fire",
+                bibtex: `@article{urfali2025fire,\n  title={Estimating Fire Response Times and Planning Optimal Routes Using GIS and Machine Learning Techniques},\n  author={Urfal{\\i}, Tu{\\u{g}}rul and Eymen, Abdurrahman},\n  journal={Geomatics},\n  volume={5},\n  number={4},\n  year={2025}\n}`
+            },
+            {
+                id: "pub-5",
+                yearGroup: "2025",
+                title: "A GIS-AHP Multi Criteria Decision Based Approach for Selecting Suitable Areas for Solar PV Plants in A Large City-Scale, Turkey",
+                abstract_en: "Applies a spatial GIS-AHP multi-criteria decision analysis framework to identify optimal solar photovoltaic power plant sites at metropolitan scale.",
+                abstract_tr: "Büyükşehir ölçeğinde en uygun güneş fotovoltaik (PV) santral sahalarını belirlemek amacıyla mekansal CBS-AHP çok kriterli karar verme çerçevesini uygulamaktadır.",
+                authorsHtml: "Şükrü Taner Azgin, <strong>Tuğrul Urfalı</strong>, Abdurrahman Eymen",
+                venue: "Fen Bilimleri Dergisi",
+                year: "2025",
+                badge: "TR Dizin",
+                doi: "",
+                pdfUrl: "https://unis.gop.edu.tr/akademisyen/tugrul.urfali",
+                citeKey: "azgin2025solar",
+                bibtex: `@article{azgin2025solar,\n  title={A GIS-AHP Multi Criteria Decision Based Approach for Selecting Suitable Areas for Solar PV Plants in A Large City-Scale, Turkey},\n  author={Azgin, {\\c{S}}{\\"u}kr{\\"u} Taner and Urfal{\\i}, Tu{\\u{g}}rul and Eymen, Abdurrahman},\n  journal={Fen Bilimleri Dergisi},\n  year={2025}\n}`
+            },
+            {
+                id: "pub-6",
+                yearGroup: "2021-earlier",
+                title: "A sustainable framework for spatial planning of photovoltaic solar farms using GIS and multi-criteria assessment approach in Central Anatolia, Turkey",
+                abstract_en: "Establishes a sustainable regional spatial planning methodology combining GIS suitability modeling and multi-criteria evaluation for utility-scale solar farms in Central Anatolia.",
+                abstract_tr: "İç Anadolu Bölgesi'nde büyük ölçekli güneş enerjisi santrallerinin sürdürülebilir bölgesel mekansal planlaması için CBS uygunluk modellemesi ve çok kriterli değerlendirme yaklaşımı sunmaktadır.",
+                authorsHtml: "E. Tercan, B.O. Saracoglu, <strong>Tuğrul Urfalı</strong> et al.",
+                venue: "Land Use Policy",
+                year: "2021",
+                badge: "SSCI / SCI-E",
+                doi: "10.1016/j.landusepol.2020.105272",
+                pdfUrl: "https://doi.org/10.1016/j.landusepol.2020.105272",
+                citeKey: "tercan2021solar",
+                bibtex: `@article{tercan2021solar,\n  title={A sustainable framework for spatial planning of photovoltaic solar farms using GIS and multi-criteria assessment approach in Central Anatolia, Turkey},\n  author={Tercan, Emre and Saraco{\\u{g}}lu, B. O. and Urfal{\\i}, Tu{\\u{g}}rul},\n  journal={Land Use Policy},\n  volume={102},\n  pages={105272},\n  year={2021},\n  doi={10.1016/j.landusepol.2020.105272}\n}`
+            }
+        ];
+
+        const awardsData = [
+            {
+                icon: "fa-trophy",
+                title_en: "YÖK Sürdürülebilir Gelecek Katkı Ödülü (2026)",
+                title_tr: "YÖK Sürdürülebilir Gelecek Katkı Ödülü (2026)",
+                org_en: "Council of Higher Education (Yükseköğretim Kurulu — YÖK)",
+                org_tr: "Yükseköğretim Kurulu (YÖK)",
+                date: "2026",
+                desc_en: "Awarded in recognition of academic contributions toward sustainable spatial planning, disaster resilience, and environmental remote sensing.",
+                desc_tr: "Sürdürülebilir mekansal planlama, afet dirençliliği ve çevresel uzaktan algılama alanlarındaki akademik katkılar dolayısıyla verilmiştir."
+            },
+            {
+                icon: "fa-award",
+                title_en: "Tarımfest Proje Yarışması Ödülü (2026)",
+                title_tr: "Tarımfest Proje Yarışması Ödülü (2026)",
+                org_en: "Tokat Gaziosmanpaşa University",
+                org_tr: "Tokat Gaziosmanpaşa Üniversitesi",
+                date: "2026",
+                desc_en: "Recognized for innovative geospatial and remote sensing project applications supporting sustainable agriculture and land management.",
+                desc_tr: "Sürdürülebilir tarım ve arazi yönetimini destekleyen yenilikçi jeouzamsal ve uzaktan algılama proje uygulamaları kapsamında kazanılmıştır."
+            },
+            {
+                icon: "fa-handshake",
+                title_en: "Student Conference Organizer & University–Industry Cooperation Protocol (2026)",
+                title_tr: "Öğrenci Konferansı Düzenleme ve Üniversite–Sanayi İşbirliği Protokolü (2026)",
+                org_en: "Department of Architecture and Urban Planning, Tokat Gaziosmanpaşa University",
+                org_tr: "Mimarlık ve Şehir Planlama Bölümü, Tokat Gaziosmanpaşa Üniversitesi",
+                date: "2026",
+                desc_en: "Organized the student conference \"Konumsal Teknolojilerle Geleceğin Şekillendirilmesi\" and coordinated university–industry cooperation protocols for vocational geomatics training.",
+                desc_tr: "\"Konumsal Teknolojilerle Geleceğin Şekillendirilmesi\" başlıklı öğrenci konferansının düzenlenmesi ve mesleki harita eğitimi için üniversite–sanayi işbirliği protokollerinin yürütülmesi."
+            }
+        ];
+
+        // --- 2. BILINGUAL DICTIONARY (EN Primary matching Mustafa Üstüner, TR Toggle) ---
+        const i18n = {
+            en: {
+                nav_home: "Home",
+                nav_publications: "Publications",
+                nav_awards: "Awards & Projects",
+                nav_contact: "Contact",
+                nav_cv: "Resume",
+                profile_title: "Assistant Professor (Dr. Öğr. Üyesi)",
+                profile_org: "Tokat Gaziosmanpaşa University",
+                profile_dept: "Department of Architecture and Urban Planning (Head of Department)",
+                bio_heading: "Biography",
+                bio_paragraphs: `
+                    <p>
+                        Tuğrul Urfalı is an Assistant Professor (Dr. Öğr. Üyesi) and Head of the Department of Architecture and Urban Planning (Geomatics / Map and Cadastre Program) at <a href="https://www.gop.edu.tr" target="_blank" rel="noopener noreferrer" class="text-[#2962ff] dark:text-blue-400 hover:underline">Tokat Gaziosmanpaşa University</a>, Tokat Vocational School. He received his B.Sc. degree in Geomatic Engineering from Yıldız Technical University (graduating 2nd in class) and his Ph.D. degree in Geomatic Engineering from Erciyes University in 2025 with a dissertation titled <em>"Model Design for Urban Fire Risk Management for Smart Cities."</em>
+                    </p>
+                    <p>
+                        His research interests span Remote Sensing, Geographic Information Systems (GIS), GeoAI and Deep Learning, Hyperspectral Imaging, InSAR structural deformation monitoring, Wildfire Dynamics, and Multi-Criteria Decision Analysis (MCDA) for renewable energy spatial planning and disaster risk management.
+                    </p>
+                `,
+                interests_heading: "Interests",
+                education_heading: "Education",
+                featured_heading: "Selected Publications",
+                featured_sub: "Peer-reviewed journal articles in remote sensing, GeoAI/deep learning, InSAR monitoring, and spatial planning.",
+                filter_all: "All",
+                filter_earlier: "2021 & Earlier",
+                awards_heading: "Awards & Academic Activities",
+                awards_sub: "Academic honors, institutional awards, conference organization, and university–industry collaborations.",
+                contact_heading: "Contact",
+                ph_name: "Name",
+                ph_email: "Email",
+                ph_msg: "Message",
+                btn_send: "Send",
+                contact_address: "Tokat Gaziosmanpaşa University, Tokat Vocational School, Taşlıçiftlik Campus, 60250 Merkez / Tokat, Türkiye",
+                footer_powered: "Powered by Academic Theme",
+                modal_cite_title: "Cite",
+                btn_copy: "Copy",
+                btn_download: "Download"
+            },
+            tr: {
+                nav_home: "Ana Sayfa",
+                nav_publications: "Yayınlar",
+                nav_awards: "Ödüller ve Projeler",
+                nav_contact: "İletişim",
+                nav_cv: "Özgeçmiş",
+                profile_title: "Dr. Öğr. Üyesi",
+                profile_org: "Tokat Gaziosmanpaşa Üniversitesi",
+                profile_dept: "Mimarlık ve Şehir Planlama Bölümü (Bölüm Başkanı)",
+                bio_heading: "Hakkımda",
+                bio_paragraphs: `
+                    <p>
+                        Tuğrul Urfalı, <a href="https://www.gop.edu.tr" target="_blank" rel="noopener noreferrer" class="text-[#2962ff] dark:text-blue-400 hover:underline">Tokat Gaziosmanpaşa Üniversitesi</a> Tokat Meslek Yüksekokulu, Mimarlık ve Şehir Planlama Bölümü'nde (Harita ve Kadastro Programı) Dr. Öğr. Üyesi ve Bölüm Başkanı olarak görev yapmaktadır. Lisans eğitimini Yıldız Teknik Üniversitesi Harita Mühendisliği Bölümü'nde (Bölüm İkincisi olarak), doktora eğitimini ise 2025 yılında Erciyes Üniversitesi Harita Mühendisliği Anabilim Dalı'nda <em>"Akıllı Şehirler İçin Kentsel Yangın Risk Yönetimine Yönelik Model Tasarımı"</em> başlıklı teziyle tamamlamıştır.
+                    </p>
+                    <p>
+                        Akademik araştırmaları; Uzaktan Algılama, Coğrafi Bilgi Sistemleri (CBS), GeoAI ve Derin Öğrenme, Hiperspektral Görüntüleme, InSAR yapısal deformasyon izleme, Orman Yangını Dinamikleri ve yenilenebilir enerji mekansal planlaması ile afet risk yönetimi için Çok Kriterli Karar Verme (ÇKKV) yöntemleri üzerine yoğunlaşmaktadır.
+                    </p>
+                `,
+                interests_heading: "Araştırma Alanları",
+                education_heading: "Eğitim",
+                featured_heading: "Seçilmiş Yayınlar",
+                featured_sub: "Uzaktan algılama, GeoAI/derin öğrenme, InSAR izleme ve mekansal planlama alanlarındaki hakemli makaleler.",
+                filter_all: "Tümü",
+                filter_earlier: "2021 ve Öncesi",
+                awards_heading: "Ödüller ve Akademik Faaliyetler",
+                awards_sub: "Akademik ödüller, yarışma dereceleri, konferans organizasyonu ve üniversite–sanayi işbirlikleri.",
+                contact_heading: "İletişim",
+                ph_name: "Adınız Soyadınız",
+                ph_email: "E-posta Adresiniz",
+                ph_msg: "Mesajınız",
+                btn_send: "Gönder",
+                contact_address: "Tokat Gaziosmanpaşa Üniversitesi, Tokat Meslek Yüksekokulu, Taşlıçiftlik Yerleşkesi, 60250 Merkez / Tokat, Türkiye",
+                footer_powered: "Academic Theme altyapısıyla hazırlanmıştır",
+                modal_cite_title: "Alıntıla (Cite)",
+                btn_copy: "Kopyala",
+                btn_download: "İndir"
+            }
+        };
+
+        // --- 3. STATE ---
+        let currentLang = 'en';
+        let currentYearFilter = 'all';
+        let currentBibtexContent = '';
+        let currentBibtexFilename = 'citation.bib';
+
+        // --- 4. RENDERERS ---
+        function renderAboutLists() {
+            const intList = document.getElementById('interests-list');
+            intList.innerHTML = interestsData[currentLang].map(item => `<li>${item}</li>`).join('');
+
+            const eduList = document.getElementById('education-list');
+            eduList.innerHTML = educationData.map(edu => `
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-graduation-cap text-[#313131] dark:text-slate-300 text-lg mt-1"></i>
+                    <div>
+                        <p class="text-[15px] font-normal text-[#313131] dark:text-white leading-snug">
+                            ${currentLang === 'en' ? edu.degree_en : edu.degree_tr}
+                        </p>
+                        <p class="text-[14px] text-[#666666] dark:text-slate-400">
+                            ${currentLang === 'en' ? edu.inst_en : edu.inst_tr}
+                        </p>
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        function renderFeaturedPublications() {
+            const container = document.getElementById('featured-list');
+            const filtered = selectedPublications.filter(pub =>
+                currentYearFilter === 'all' || pub.yearGroup === currentYearFilter
+            );
+
+            container.innerHTML = filtered.map(pub => `
+                <div class="bg-white dark:bg-[#1c1e26] p-6 rounded shadow-sm border border-slate-200/70 dark:border-slate-800 transition-shadow hover:shadow-md">
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <h3 class="text-[18px] font-bold text-[#313131] dark:text-white leading-snug">
+                            <a href="${pub.pdfUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[#2962ff] dark:hover:text-blue-400 transition-colors">
+                                ${pub.title}
+                            </a>
+                        </h3>
+                        ${pub.badge ? `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-[#2962ff] dark:text-blue-300 shrink-0">${pub.badge}</span>` : ''}
+                    </div>
+                    <p class="text-[14px] text-[#555555] dark:text-slate-400 leading-relaxed mb-3">
+                        ${currentLang === 'en' ? pub.abstract_en : pub.abstract_tr}
+                    </p>
+                    <div class="text-[14px] text-[#666666] dark:text-slate-400 mb-3.5">
+                        <span>${pub.authorsHtml}</span> &mdash; In <em>${pub.venue}</em>, ${pub.year}${pub.doi ? ` (DOI: <span class="font-mono text-xs">${pub.doi}</span>)` : ''}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="${pub.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline-academic px-2.5 py-1 rounded text-xs font-medium">
+                            PDF / DOI
+                        </a>
+                        <button onclick="openCiteModal('${pub.id}')" class="btn-outline-academic px-2.5 py-1 rounded text-xs font-medium cursor-pointer">
+                            Cite
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAwards() {
+            const container = document.getElementById('awards-list');
+            container.innerHTML = awardsData.map(item => `
+                <div class="bg-[#f7f7f7] dark:bg-[#232631] p-6 rounded border border-slate-200/80 dark:border-slate-800 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-950/70 text-[#2962ff] dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid ${item.icon} text-base"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                            <h3 class="text-[17px] font-bold text-[#313131] dark:text-white">
+                                ${currentLang === 'en' ? item.title_en : item.title_tr}
+                            </h3>
+                            <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-white dark:bg-[#1c1e26] text-[#2962ff] dark:text-blue-300 border border-slate-200 dark:border-slate-700 self-start sm:self-center shrink-0">
+                                ${item.date}
+                            </span>
+                        </div>
+                        <div class="text-[14px] font-medium text-[#666666] dark:text-slate-400 mb-2">
+                            ${currentLang === 'en' ? item.org_en : item.org_tr}
+                        </div>
+                        <p class="text-[14px] text-[#313131] dark:text-slate-300 leading-relaxed">
+                            ${currentLang === 'en' ? item.desc_en : item.desc_tr}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 5. LANGUAGE & THEME CONTROLLERS ---
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.getElementById('lang-toggle').textContent = lang === 'en' ? 'TR' : 'EN';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) {
+                    el.innerHTML = i18n[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (i18n[lang][key]) {
+                    el.setAttribute('placeholder', i18n[lang][key]);
+                }
+            });
+
+            renderAboutLists();
+            renderFeaturedPublications();
+            renderAwards();
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const moon = document.getElementById('icon-moon');
+            const sun = document.getElementById('icon-sun');
+
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('academic-theme', 'light');
+                moon.classList.remove('hidden');
+                sun.classList.add('hidden');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('academic-theme', 'dark');
+                moon.classList.add('hidden');
+                sun.classList.remove('hidden');
+            }
+        }
+
+        // --- 6. CITE MODAL (COPY & DOWNLOAD .BIB) ---
+        function openCiteModal(pubId) {
+            const pub = selectedPublications.find(p => p.id === pubId);
+            if (!pub) return;
+
+            currentBibtexContent = pub.bibtex;
+            currentBibtexFilename = `${pub.citeKey}.bib`;
+            document.getElementById('cite-bibtex-code').textContent = pub.bibtex;
+
+            const modal = document.getElementById('cite-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCiteModal() {
+            const modal = document.getElementById('cite-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyCiteBibtex() {
+            const textarea = document.createElement('textarea');
+            textarea.value = currentBibtexContent;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(currentLang === 'en' ? 'BibTeX copied to clipboard!' : 'BibTeX panoya kopyalandı!');
+            } catch (e) {
+                console.error(e);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function downloadCiteBibtex() {
+            const blob = new Blob([currentBibtexContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = currentBibtexFilename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // --- 7. LIVE SEARCH MODAL (Ctrl+K) ---
+        function openSearchModal() {
+            const modal = document.getElementById('search-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            const input = document.getElementById('global-search-input');
+            input.value = '';
+            input.focus();
+            renderSearchResults('');
+        }
+
+        function closeSearchModal() {
+            const modal = document.getElementById('search-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderSearchResults(q) {
+            const box = document.getElementById('search-results-box');
+            const term = q.toLowerCase().trim();
+
+            const matches = selectedPublications.filter(p =>
+                !term ||
+                p.title.toLowerCase().includes(term) ||
+                p.venue.toLowerCase().includes(term) ||
+                p.year.includes(term)
+            );
+
+            if (matches.length === 0) {
+                box.innerHTML = `<div class="p-6 text-center text-sm text-slate-500">No results found for "${q}"</div>`;
+                return;
+            }
+
+            box.innerHTML = matches.map(p => `
+                <a href="#featured" onclick="closeSearchModal()" class="block px-5 py-3.5 hover:bg-[#f7f7f7] dark:hover:bg-slate-800 transition-colors">
+                    <div class="text-xs font-mono text-[#2962ff] dark:text-blue-400">${p.venue} (${p.year})</div>
+                    <div class="text-sm font-medium text-[#313131] dark:text-white mt-0.5">${p.title}</div>
+                </a>
+            `).join('');
+        }
+
+        // --- 8. CV MODAL & TOAST ---
+        function openCvModal() {
+            const modal = document.getElementById('cv-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function closeCvModal() {
+            const modal = document.getElementById('cv-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        // --- 9. INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Default to clean Light Mode like Mustafa Üstüner's site unless user explicitly saved 'dark'
+            if (localStorage.getItem('academic-theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('icon-moon').classList.add('hidden');
+                document.getElementById('icon-sun').classList.remove('hidden');
+            }
+
+            setLanguage('en');
+
+            document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+            document.getElementById('lang-toggle').addEventListener('click', () => {
+                setLanguage(currentLang === 'en' ? 'tr' : 'en');
+            });
+
+            // Mobile menu
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+            document.querySelectorAll('#mobile-menu a').forEach(a => {
+                a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+            });
+
+            // Recent publication filter pills & inline search
+            document.querySelectorAll('.pub-filter').forEach(btn => {
+            // Publication year filter pills
+            document.querySelectorAll('.pub-filter').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.pub-filter').forEach(b => {
+                        b.classList.remove('bg-[#2962ff]', 'text-white');
+                        b.classList.add('bg-white', 'dark:bg-slate-800', 'text-[#313131]', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                    });
+                    e.target.classList.remove('bg-white', 'dark:bg-slate-800', 'text-[#313131]', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+                    e.target.classList.add('bg-[#2962ff]', 'text-white');
+                    currentYearFilter = e.target.getAttribute('data-year');
+                    renderFeaturedPublications();
+                });
+            });
+
+            document.getElementById('global-search-input').addEventListener('input', (e) => renderSearchResults(e.target.value));
+
+            // Contact form handler (opens mailto prefilled + shows toast)
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('contact-name').value;
+                const email = document.getElementById('contact-email').value;
+                const message = document.getElementById('contact-message').value;
+                const subject = encodeURIComponent(`Academic Inquiry from ${name}`);
+                const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+                window.location.href = `mailto:tugrul.urfali@gop.edu.tr?subject=${subject}&body=${body}`;
+                showToast(currentLang === 'en' ? 'Opening email client...' : 'E-posta istemcisi açılıyor...');
+            });
+
+            // Keyboard shortcut Ctrl+K / Cmd+K & Escape
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    openSearchModal();
+                } else if (e.key === 'Escape') {
+                    closeCiteModal();
+                    closeSearchModal();
+                    closeCvModal();
+                }
+            });
+
+            // Close modals on backdrop click
+            ['cite-modal', 'search-modal', 'cv-modal'].forEach(id => {
+                document.getElementById(id).addEventListener('click', (e) => {
+                    if (e.target.id === id) {
+                        document.getElementById(id).classList.add('hidden');
+                        document.getElementById(id).classList.remove('flex');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
